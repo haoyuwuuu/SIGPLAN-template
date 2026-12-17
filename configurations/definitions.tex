@@ -1,0 +1,11 @@
+\newcommand{\tool}{ToolName\xspace}  %% example
+
+\makeatletter
+%% Fix \setcopyright{cc} on older TeX Live.
+\@ifundefined{KV@Gin@artifact}{\define@key{Gin}{artifact}[true]{}}{}
+%% Avoid "Temporary page!" on a clean first run.
+\AddToHook{enddocument}[firstrun]{%
+  \ifnum\@abspage@last=\maxdimen
+    \xdef\@abspage@last{\the\numexpr\ReadonlyShipoutCounter+1\relax}%
+  \fi}
+\makeatother

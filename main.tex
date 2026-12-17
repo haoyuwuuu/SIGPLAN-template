@@ -1,0 +1,88 @@
+%% For submission, add: review,anonymous
+\documentclass[acmsmall,screen]{acmart}     %% One-Column
+% \documentclass[sigplan,screen]{acmart}    %% Two-Column
+
+\input{configurations/packages}
+\input{configurations/definitions}
+
+%% Replace with the commands from your ACM rights form.
+\setcopyright{cc}
+\setcctype{by-nc-nd}  %% by, by-sa, by-nd, by-nc, by-nc-sa, by-nc-nd, zero
+\copyrightyear{2026}
+\acmYear{2026}
+\acmDOI{XXXXXXX.XXXXXXX}
+
+\acmJournal{PACMPL}
+\acmVolume{10}
+\acmNumber{OOPSLA1}
+\acmArticle{1}
+\acmMonth{4}
+
+%% For conference proceedings, use these instead of the journal block above.
+% \acmConference[Conference acronym 'XX]{Full Conference Name}{Month DD--DD,
+%   YYYY}{City, Country}
+% \acmISBN{978-1-4503-XXXX-X/YYYY/MM}
+
+% \acmSubmissionID{123-A56-BU3}
+\citestyle{acmauthoryear}
+
+\begin{document}
+
+\title{Full Title}
+
+\author{First Author-1}
+% \authornote{Both authors contributed equally to this research.}  %% equal contribution
+\orcid{0000-0000-0000-0000}
+\affiliation{%
+  \institution{Institution}
+  \city{City}
+  \country{Country}
+}
+\email{author1@example.com}
+
+\author{Corresponding Author-2}
+\correspondingauthor  %% at most one
+\orcid{0000-0000-0000-0000}
+\affiliation{%
+  \institution{Institution}
+  \city{City}
+  \country{Country}
+}
+\email{corresponding@example.com}
+
+\renewcommand{\shortauthors}{Author-1 and Author-2}  %% page headers
+
+\input{sections/abstract}
+
+%% CCS concepts: pick topics at https://dl.acm.org/ccs/ccs.cfm
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10011007.10011006.10011041.10011044</concept_id>
+       <concept_desc>Software and its engineering~Just-in-time compilers</concept_desc>
+       <concept_significance>500</concept_significance>
+       </concept>
+ </ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Software and its engineering~Just-in-time compilers}
+
+\keywords{keyword one, keyword two}
+
+% \received{20 February 2007}
+% \received[revised]{12 March 2009}
+% \received[accepted]{5 June 2009}
+
+\maketitle
+
+\input{sections/introduction}
+\input{sections/conclusion}
+\input{sections/acknowledgments}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

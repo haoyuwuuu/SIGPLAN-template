@@ -1,7 +1,10 @@
 comment.cut
-sample-sigplan.aux
-sample-sigplan.bbl
-sample-sigplan.blg
-sample-sigplan.log
-sample-sigplan.out
-sample-sigplan.pdf
+main.aux
+main.bbl
+main.blg
+main.fdb_latexmk
+main.fls
+main.log
+main.out
+main.pdf
+main.synctex.gz
