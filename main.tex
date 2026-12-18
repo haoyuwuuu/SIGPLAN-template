@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}               %% One-Column
+% \documentclass[10pt,twocolumn]{article}   %% Two-Column
+
+\input{configurations/packages}
+\input{configurations/definitions}
+
+\title{Full Title}
+
+\author{%
+  First Author-1\\
+  Institution, City, Country\\
+  \texttt{author1@example.com}
+  \and
+  Corresponding Author-2%
+  % \thanks{Corresponding author.}  %% footnote on an author
+  \\
+  Institution, City, Country\\
+  \texttt{corresponding@example.com}
+}
+
+\date{}  %% or \today
+
+\begin{document}
+
+\maketitle
+
+\input{sections/abstract}
+
+\input{sections/introduction}
+\input{sections/conclusion}
+\input{sections/acknowledgments}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}
