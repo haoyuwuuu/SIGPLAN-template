@@ -1,0 +1,27 @@
+%% Notes. TODOs and NOTEs are numbered separately; \listofnotes lists them all.
+%% Set \notesfalse to hide them all before submitting.
+\newif\ifnotes \notestrue
+\newcounter{todo}
+\newcounter{note}
+\makeatletter
+\newcommand{\notebox}[4]{%  color, counter, label, text
+  \ifnotes
+    \leavevmode\refstepcounter{#2}%
+    \addcontentsline{lon}{#2}{#3~\#\arabic{#2}: #4}%
+    \textcolor{#1}{[\textbf{#3~\#\arabic{#2}:} #4]}%
+  \else\ifhmode\unskip\fi\fi}
+%% The list reads the .lon file twice: TODOs first, then NOTEs.
+\newcommand{\l@notes}{\@dottedtocline{1}{0pt}{0pt}}
+\newcommand{\@notesonly}[2]{%  show entries of type #1, skip type #2
+  \begingroup\makeatletter
+  \expandafter\let\csname l@#1\endcsname\l@notes
+  \expandafter\let\csname l@#2\endcsname\@gobbletwo
+  \@input{\jobname.lon}\endgroup}
+\newcommand{\listofnotes}{\ifnotes\expandafter\@listofnotes\fi}
+\newcommand{\@listofnotes}{%
+  \section*{TODOs and Notes}%
+  \@notesonly{todo}{note}\par\addvspace{\medskipamount}\@notesonly{note}{todo}%
+  \if@filesw\newwrite\tf@lon\immediate\openout\tf@lon\jobname.lon\relax\fi}
+\makeatother
+\newcommand{\todo}[1]{\notebox{red}{todo}{TODO}{#1}}
+\newcommand{\note}[1]{\notebox{blue}{note}{NOTE}{#1}}
