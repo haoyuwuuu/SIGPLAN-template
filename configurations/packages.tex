@@ -1,6 +1,10 @@
+\makeatletter
+%% Fix \setcopyright{cc} on older TeX Live.
+\@ifundefined{KV@Gin@artifact}{\define@key{Gin}{artifact}[true]{}}{}
+\makeatother
+
 %% Already loaded by acmart: amsmath, booktabs, caption, graphicx, hyperref,
 %% microtype, natbib, newtxmath, xcolor
 \usepackage{xspace}
-% \usepackage{listings}    %% code
-% \usepackage{mathpartir}  %% inference rules
-% \usepackage[capitalise]{cleveref}  %% \cref, load last
+\usepackage{listings}      %% code
+\usepackage{mathpartir}    %% inference rules

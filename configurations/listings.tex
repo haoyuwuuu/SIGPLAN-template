@@ -1,0 +1,82 @@
+%% Default style for every lstlisting. Pick the language per listing,
+%% e.g. \begin{lstlisting}[language=C]; override any key the same way.
+%% Common languages: C, C++, Java, Python, Haskell, ML, {[Objective]Caml},
+%% Scala, Go, Swift, Lisp, Prolog, erlang, bash, SQL, LLVM.
+%% (*@\label{line:[label-name]}@*) to label a line.
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible, keepspaces=true,
+  keywordstyle=\bfseries\color{ACMDarkBlue},
+  commentstyle=\color{gray},  %% Inconsolata has no italic
+  stringstyle=\color{ACMPurple},
+  showstringspaces=false,
+  numbers=left, %% [numbers=none]
+  numberstyle=\scriptsize\color{gray}, numbersep=6pt,
+  xleftmargin=2em,  %% keeps line numbers inside the text width
+  escapeinside={(*@}{@*)},  %% (*@\label{line:x}@*) for \refline
+}
+
+%% Template for your own language: rename MyLang and fill in the lists.
+%% Use it as \begin{lstlisting}[language=MyLang]. Delete keys you don't need.
+\lstdefinelanguage{MyLang}{
+  sensitive=true,                     %% keywords are case-sensitive
+  morekeywords={let, in, fun, if, then, else, match, with},
+  morekeywords=[2]{Int, Bool, Unit},  %% second list, e.g. types
+  morecomment=[l]{//},                %% line comment
+  morecomment=[n]{/*}{*/},            %% block comment; [n] nests, [s] doesn't
+  morestring=[b]",                    %% string; [b] allows \" inside
+  alsoletter={'},                     %% extra identifier characters, e.g. x'
+  literate={->}{{$\to$}}2 {=>}{{$\Rightarrow$}}2,  %% print -> as an arrow
+}
+%% To extend a built-in language instead, name it as the base:
+%%   \lstdefinelanguage{MyC}[ANSI]{C}{morekeywords={spawn, chan}}
+%%   \lstdefinelanguage{MyLLVM}[]{LLVM}{morekeywords={ptr, freeze}}
+
+%% Rust. Lifetimes ('a) are left alone, so char literals are not colored.
+\lstdefinelanguage{Rust}{
+  sensitive=true,
+  morekeywords={as, async, await, break, const, continue, crate, dyn, else,
+    enum, extern, false, fn, for, if, impl, in, let, loop, match, mod, move,
+    mut, pub, ref, return, self, Self, static, struct, super, trait, true,
+    type, unsafe, use, where, while},
+  morekeywords=[2]{bool, char, str, u8, u16, u32, u64, u128, usize, i8, i16,
+    i32, i64, i128, isize, f32, f64, String, Vec, Box, Option, Result},
+  morecomment=[l]{//}, morecomment=[n]{/*}{*/},
+  morestring=[b]",
+}
+
+%% Lean 4. Common Unicode symbols are mapped to math so pdfLaTeX can print them.
+\lstdefinelanguage{Lean}{
+  sensitive=true,
+  morekeywords={def, theorem, lemma, example, abbrev, instance, structure,
+    class, inductive, where, extends, deriving, namespace, section, end, open,
+    variable, universe, import, axiom, noncomputable, private, protected,
+    mutual, fun, let, have, show, from, by, at, with, match, if, then, else,
+    do, return, for, in, calc},
+  morekeywords={intro, intros, apply, exact, rfl, simp, rw, cases, induction,
+    constructor, omega, decide, unfold, refine, use, obtain, rcases, linarith,
+    sorry},  %% tactics
+  morekeywords=[2]{Nat, Int, Bool, Prop, Type, Sort, List, String, True,
+    False},
+  morecomment=[l]{--}, morecomment=[n]{/-}{-/},
+  morestring=[b]",
+  literate={→}{{$\to$}}1 {←}{{$\leftarrow$}}1 {↔}{{$\leftrightarrow$}}1
+    {↦}{{$\mapsto$}}1 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {λ}{{$\lambda$}}1
+    {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {≤}{{$\le$}}1 {≥}{{$\ge$}}1
+    {≠}{{$\ne$}}1 {¬}{{$\neg$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1
+    {×}{{$\times$}}1 {∘}{{$\circ$}}1 {∈}{{$\in$}}1 {⊢}{{$\vdash$}}1
+    {ℕ}{{$\mathbb{N}$}}1 {ℤ}{{$\mathbb{Z}$}}1 {α}{{$\alpha$}}1
+    {β}{{$\beta$}}1 {γ}{{$\gamma$}}1,
+}
+
+%% JavaScript.
+\lstdefinelanguage{JavaScript}{
+  sensitive=true,
+  morekeywords={async, await, break, case, catch, class, const, continue,
+    debugger, default, delete, do, else, export, extends, false, finally, for,
+    function, if, import, in, instanceof, let, new, null, of, return, static,
+    super, switch, this, throw, true, try, typeof, undefined, var, void,
+    while, yield},
+  morecomment=[l]{//}, morecomment=[s]{/*}{*/},
+  morestring=[b]", morestring=[b]', morestring=[b]`,
+}
